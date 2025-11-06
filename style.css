@@ -1,0 +1,195 @@
+/* 1. Variabel CSS */
+:root {
+    /* Mode Terang */
+    --bg-color: #f0f2f5;
+    --bg-gradient: radial-gradient(at 0% 0%, #dbe8ff 0px, transparent 50%),
+                   radial-gradient(at 95% 10% , #d8fff3 0px, transparent 50%);
+    --text-color: #2c3e50;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --border-color: rgba(0, 0, 0, 0.1);
+    --primary-color: #007aff;
+    --blur: 15px;
+    --sun-color: #f39c12;
+    --moon-color: #f2f2f7;
+}
+body.dark-mode {
+    /* Mode Gelap */
+    --bg-color: #1c1c1e;
+    --bg-gradient: radial-gradient(at 0% 0%, #3a3a5e 0px, transparent 50%),
+                   radial-gradient(at 95% 15% , #30544a 0px, transparent 50%);
+    --text-color: #f2f2f7;
+    --card-bg: rgba(44, 44, 46, 0.7);
+    --border-color: rgba(255, 255, 255, 0.2);
+    --primary-color: #0a84ff;
+    --sun-color: #f39c12;
+    --moon-color: #f2f2f7;
+}
+
+/* 2. Style Dasar & Background Animasi */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 300% 300%;
+    animation: moveBlobs 25s linear infinite alternate;
+    transition: background-color 0.5s ease, color 0.5s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+@keyframes moveBlobs {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 3. Tombol Toggle Tema (Animasi) */
+.theme-toggle-btn {
+    position: fixed; top: 20px; right: 20px;
+    width: 45px; height: 45px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+    border-radius: 12px;
+    color: var(--text-color);
+    cursor: pointer;
+    z-index: 1001;
+    transition: all 0.5s ease;
+    overflow: hidden;
+}
+.sun-moon-wrapper {
+    width: 100%; height: 100%; position: relative;
+    display: flex; align-items: center; justify-content: center;
+}
+.sun, .moon {
+    position: absolute; width: 22px; height: 22px;
+    border-radius: 50%;
+    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+.sun { background-color: var(--sun-color); transform: translateY(0); }
+.moon {
+    background-color: var(--moon-color);
+    transform: translateY(150%);
+    box-shadow: -3px 2px 0 2px var(--card-bg) inset;
+    body.dark-mode & { box-shadow: -3px 2px 0 2px var(--card-bg) inset; }
+}
+body.dark-mode .sun { transform: translateY(-150%); }
+body.dark-mode .moon { transform: translateY(0); }
+
+/* 4. Kontainer Carousel */
+.carousel-container {
+    width: 100%;
+    max-width: 800px; /* Lebar carousel */
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(var(--blur));
+    border-radius: 20px;
+    padding: 20px;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+/* 5. Viewport & Track (KUNCI ANIMASI) */
+.carousel-viewport {
+    width: 100%;
+    overflow: hidden; /* Sembunyikan slide di luar viewport */
+    border-radius: 15px; /* Sesuaikan dengan padding container */
+}
+.carousel-track {
+    display: flex;
+    /* Transisi untuk efek geser */
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.carousel-slide {
+    flex: 0 0 100%; /* Setiap slide ambil 100% lebar viewport */
+    min-width: 100%;
+    aspect-ratio: 16 / 9; /* Jaga rasio gambar */
+}
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 6. Tombol Navigasi (Next/Prev) */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.3);
+    border: none;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.2s ease;
+}
+.carousel-btn:hover {
+    background: rgba(0, 0, 0, 0.6);
+}
+.carousel-btn:disabled {
+    background: rgba(0, 0, 0, 0.1);
+    cursor: not-allowed;
+    color: #ccc;
+}
+.prev-btn {
+    left: 35px;
+}
+.next-btn {
+    right: 35px;
+}
+
+/* 7. Indikator Titik (Dots) */
+.carousel-dots {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--border-color);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.dot.active {
+    background-color: var(--primary-color);
+}
+.dot:hover {
+    background-color: var(--text-light);
+}
+
+/* 8. Responsif */
+@media (max-width: 600px) {
+    .carousel-container {
+        padding: 10px;
+        border: none;
+        background: transparent;
+        backdrop-filter: none;
+        box-shadow: none;
+    }
+    .carousel-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+    .prev-btn { left: 15px; }
+    .next-btn { right: 15px; }
+    .carousel-dots { bottom: 20px; }
+}

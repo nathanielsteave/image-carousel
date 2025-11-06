@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Carousel</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+        <div class="sun-moon-wrapper">
+            <div class="sun"></div>
+            <div class="moon"></div>
+        </div>
+    </button>
+
+    <div class="carousel-container" id="carousel-container">
+        
+        <div class="carousel-viewport">
+            <div class="carousel-track" id="carousel-track">
+                <div class="carousel-slide">
+                    <img src="photo1.jpg" alt="Nature Image 1">
+                </div>
+                <div class="carousel-slide">
+                    <img src="foto2.jpg" alt="Architecture Image">
+                </div>
+                <div class="carousel-slide">
+                    <img src="foto3.jpg" alt="City Night Image">
+                </div>
+                <div class="carousel-slide">
+                    <img src="foto4.jpg" alt="Technology Image">
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-btn prev-btn" id="prev-btn" aria-label="Previous Slide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-btn next-btn" id="next-btn" aria-label="Next Slide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="carousel-dots" id="carousel-dots">
+            </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
